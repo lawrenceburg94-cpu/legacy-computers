@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Legacy Computers — Computer Shop &amp; IT Services</title>
+  <title>Legacy Computers — Laptops, Accessories, Gaming &amp; IT Repairs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
     }
   </style>
@@ -21,10 +21,10 @@
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Brand -->
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-blue-600 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -32,17 +32,19 @@
             <line x1="12" y1="17" x2="12" y2="21"></line>
           </svg>
         </div>
-        <img src="logo.png" alt="Legacy Computers logo" class="w-9 h-9 rounded-xl object-contain" />
+        <div>
           <span class="font-extrabold text-lg tracking-tight text-slate-900">Legacy</span>
           <span class="font-semibold text-lg tracking-tight text-blue-600">Computers</span>
         </div>
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
         <a href="#services" class="hover:text-slate-900 transition-colors">Services</a>
+        <a href="#laptops" class="hover:text-slate-900 transition-colors">Laptops</a>
         <a href="#accessories" class="hover:text-slate-900 transition-colors">Accessories</a>
-        <a href="#book-repair" class="hover:text-slate-900 transition-colors">Book a Repair</a>
+        <a href="#gaming" class="hover:text-slate-900 transition-colors">Gaming</a>
+        <a href="#book-repair" class="hover:text-slate-900 transition-colors">Book Repair</a>
         <a href="#location" class="hover:text-slate-900 transition-colors">Contact</a>
       </nav>
 
@@ -58,7 +60,7 @@
           <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-blue-500 text-white">0</span>
         </button>
 
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -69,57 +71,62 @@
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
-      <a href="#services" class="block py-1.5 hover:text-blue-600">Services</a>
-      <a href="#accessories" class="block py-1.5 hover:text-blue-600">Accessories</a>
-      <a href="#book-repair" class="block py-1.5 hover:text-blue-600">Book a Repair</a>
-      <a href="#location" class="block py-1.5 hover:text-blue-600">Contact</a>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium text-slate-700">
+      <a href="#services" class="py-1.5 hover:text-blue-600">Services</a>
+      <a href="#laptops" class="py-1.5 hover:text-blue-600">Laptops</a>
+      <a href="#accessories" class="py-1.5 hover:text-blue-600">Accessories</a>
+      <a href="#gaming" class="py-1.5 hover:text-blue-600">Gaming</a>
+      <a href="#book-repair" class="py-1.5 hover:text-blue-600">Book Repair</a>
+      <a href="#location" class="py-1.5 hover:text-blue-600">Contact</a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-white border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+  <section class="relative overflow-hidden bg-white border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-          <span>Campus Laptop Repairs, Software &amp; Computing Accessories</span>
+          <span>Laptops • Accessories • Gaming • Repair Lab — Near KAAF University</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-          Keep Your Tech Running at Peak Speed.
+          Quality Laptops, Gaming Gear &amp; Precision Repairs.
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-          Fast, transparent laptop hardware repairs, clean OS &amp; software installations, and genuine computing accessories tailored for students and professionals near KAAF University Campus.
+        <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+          Shop tested HP, Dell, Lenovo, Acer &amp; MacBook laptops, essential computer accessories, PlayStation &amp; Xbox consoles, and fast hardware &amp; software servicing.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3.5 pt-1">
-          <a href="#accessories" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
-            Shop Accessories
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#laptops" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
+            Browse Laptops
           </a>
-          <a href="#book-repair" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+          <a href="#accessories" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-100 text-slate-900 text-sm font-semibold hover:bg-slate-200/80 transition-colors">
+            Accessories &amp; Gaming
+          </a>
+          <a href="#book-repair" class="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-50 transition-colors">
             Book a Repair
           </a>
         </div>
 
         <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100 max-w-lg">
           <div>
-            <p class="text-lg sm:text-xl font-bold text-slate-900">Same-Day</p>
+            <p class="text-base sm:text-lg font-bold text-slate-900">Tested Gear</p>
+            <p class="text-xs text-slate-500">Laptops, Consoles &amp; Parts</p>
+          </div>
+          <div>
+            <p class="text-base sm:text-lg font-bold text-slate-900">Same-Day</p>
             <p class="text-xs text-slate-500">Diagnostics &amp; OS Setup</p>
           </div>
           <div>
-            <p class="text-lg sm:text-xl font-bold text-slate-900">100% Tested</p>
-            <p class="text-xs text-slate-500">Quality Parts &amp; Gear</p>
-          </div>
-          <div>
-            <p class="text-lg sm:text-xl font-bold text-slate-900">Student-Friendly</p>
-            <p class="text-xs text-slate-500">Transparent GHS Pricing</p>
+            <p class="text-base sm:text-lg font-bold text-slate-900">WhatsApp</p>
+            <p class="text-xs text-slate-500">Direct Orders &amp; Quotes</p>
           </div>
         </div>
       </div>
 
-      <!-- Visual Diagnostics Card -->
+      <!-- Visual Workbench & Store Summary Card -->
       <div class="lg:col-span-5">
         <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-slate-800 space-y-5">
           <div class="flex items-center justify-between">
@@ -128,91 +135,143 @@
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
             </div>
-            <span class="text-[11px] font-mono tracking-wider text-blue-400">LEGACY_DIAGNOSTICS v2.6</span>
+            <span class="text-[11px] font-mono tracking-wider text-blue-400">LEGACY_STORE_STATUS</span>
           </div>
 
           <div class="space-y-3">
             <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between">
               <div>
-                <p class="text-sm font-semibold">NVMe SSD Upgrade</p>
-                <p class="text-xs text-slate-400">Boot speed boost up to 5x faster</p>
+                <p class="text-sm font-semibold">Laptops In Stock</p>
+                <p class="text-xs text-slate-400">HP, Dell, Lenovo, Acer &amp; MacBook</p>
               </div>
-              <span class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-lg">Ready</span>
+              <a href="#laptops" class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-lg hover:bg-emerald-900">View</a>
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between">
               <div>
-                <p class="text-sm font-semibold">OEM Battery &amp; Screen Swap</p>
-                <p class="text-xs text-slate-400">HP, Dell, Lenovo, MacBook &amp; Asus</p>
+                <p class="text-sm font-semibold">Gaming Consoles &amp; Pads</p>
+                <p class="text-xs text-slate-400">PS5, PS4, PS3, Xbox 360 &amp; Controllers</p>
               </div>
-              <span class="text-xs font-semibold text-blue-400 bg-blue-950 px-2.5 py-1 rounded-lg">In Stock</span>
+              <a href="#gaming" class="text-xs font-semibold text-blue-400 bg-blue-950 px-2.5 py-1 rounded-lg hover:bg-blue-900">Explore</a>
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between">
               <div>
-                <p class="text-sm font-semibold">Windows 11 + Office Suite</p>
-                <p class="text-xs text-slate-400">Clean install, drivers &amp; antivirus</p>
+                <p class="text-sm font-semibold">Laptop Repair &amp; SSD Lab</p>
+                <p class="text-xs text-slate-400">Upgrades, Windows/Office, Screens &amp; Power</p>
               </div>
-              <span class="text-xs font-bold text-slate-200">₵80</span>
+              <a href="#services" class="text-xs font-bold text-slate-200 underline">Rates</a>
             </div>
           </div>
 
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
             <span>Near KAAF University Campus</span>
-            <a href="https://wa.me/233596333890" target="_blank" rel="noopener" class="text-blue-400 font-semibold hover:underline">Chat Now →</a>
+            <a href="https://wa.me/233596333890" target="_blank" rel="noopener" class="text-blue-400 font-semibold hover:underline">Chat: +233 59 633 3890 →</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Laptop Repair & IT Services Section -->
-  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+  <!-- 1. Laptop & Software Services (No Images — Clean Typographic Cards) -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Expert IT Support</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">IT Repair Lab</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Laptop &amp; Software Services</h2>
         <p class="text-sm text-slate-600 mt-1.5 max-w-xl">
-          Transparent starting rates in Ghana Cedis (₵). Select any service below to pre-fill your repair booking request.
+          Transparent starting rates in Ghana Cedis (₵). Select any service to pre-fill your repair booking.
         </p>
       </div>
       <span class="text-xs font-medium text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-end">
-        Free basic inspection when you book a repair
+        Free basic inspection when you repair with us
       </span>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid"></div>
   </section>
 
-  <!-- Computer Accessories Catalog -->
-  <section id="accessories" class="bg-white border-y border-slate-200/80 py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+  <!-- 2. Laptops Store Section -->
+  <section id="laptops" class="bg-white border-t border-slate-200/90 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tech Store</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Computing Accessories</h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Category 01 • Laptops</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Laptops by Brand</h2>
           <p class="text-sm text-slate-600 mt-1">
-            Essential drives, peripherals, adapters, and chargers tested for reliability.
+            Clean, tested laptops ready for lectures, office work, coding, and design.
           </p>
         </div>
 
-        <!-- Category Filters -->
-        <div class="flex flex-wrap gap-2" id="category-filters">
-          <button data-category="All" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors">All Items</button>
-          <button data-category="Storage & Drives" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Storage &amp; Drives</button>
-          <button data-category="Peripherals" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Peripherals</button>
-          <button data-category="Cables & Adapters" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Cables &amp; Adapters</button>
-          <button data-category="Power & Chargers" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Power &amp; Chargers</button>
+        <!-- Laptop Brand Filters -->
+        <div class="flex flex-wrap gap-2" id="laptop-filters">
+          <button data-sub="All" class="laptop-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors">All Laptops</button>
+          <button data-sub="HP" class="laptop-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">HP</button>
+          <button data-sub="Dell" class="laptop-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Dell</button>
+          <button data-sub="Lenovo" class="laptop-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Lenovo</button>
+          <button data-sub="Acer" class="laptop-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Acer</button>
+          <button data-sub="MacBook" class="laptop-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">MacBook</button>
         </div>
       </div>
 
-      <!-- Product Grid -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid"></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="laptops-grid"></div>
     </div>
   </section>
 
-  <!-- Book a Laptop Repair Section -->
-  <section id="book-repair" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+  <!-- 3. Accessories Store Section -->
+  <section id="accessories" class="bg-slate-50 border-t border-slate-200/90 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Category 02 • Accessories</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Computer Accessories</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Chargers, wireless mice &amp; keyboards, external drives, HDMI cables, pendrives, and laptop bags.
+          </p>
+        </div>
+
+        <!-- Accessory Sub-Category Filters -->
+        <div class="flex flex-wrap gap-2" id="accessory-filters">
+          <button data-sub="All" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors">All Accessories</button>
+          <button data-sub="Laptop Chargers" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Laptop Chargers</button>
+          <button data-sub="Mice & Keyboards" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Mice &amp; Keyboards</button>
+          <button data-sub="External HDD & SSD" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">External HDD &amp; SSD</button>
+          <button data-sub="HDMI" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">HDMI</button>
+          <button data-sub="Pendrives" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Pendrives</button>
+          <button data-sub="Laptop Bags" class="acc-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Laptop Bags</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="accessories-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Gaming Store Section -->
+  <section id="gaming" class="bg-white border-y border-slate-200/90 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Category 03 • Gaming</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Gaming Consoles &amp; Controllers</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            PlayStation 5, PlayStation 4, PlayStation 3, Xbox 360 consoles, and wireless/wired controllers.
+          </p>
+        </div>
+
+        <!-- Gaming Sub-Category Filters -->
+        <div class="flex flex-wrap gap-2" id="gaming-filters">
+          <button data-sub="All" class="game-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors">All Gaming</button>
+          <button data-sub="Consoles" class="game-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Consoles (PS5, PS4, PS3, Xbox 360)</button>
+          <button data-sub="Controllers" class="game-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Controllers</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gaming-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. Book a Laptop Repair Section -->
+  <section id="book-repair" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid lg:grid-cols-12">
       <div class="lg:col-span-5 bg-slate-900 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
@@ -291,14 +350,14 @@
 
   <!-- Campus Location & Footer -->
   <footer id="location" class="bg-slate-900 text-slate-300 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
       <div class="space-y-3">
         <div class="flex items-center gap-2">
           <span class="font-extrabold text-lg text-white">Legacy</span>
           <span class="font-semibold text-lg text-blue-400">Computers</span>
         </div>
         <p class="text-sm text-slate-400 leading-relaxed">
-          Dedicated laptop hardware repair lab, software center, and computer accessory shop serving students and residents around KAAF University.
+          Laptops, computing accessories, gaming consoles &amp; controllers, and dedicated hardware/software repair lab near KAAF University Campus.
         </p>
       </div>
 
@@ -318,7 +377,7 @@
       </div>
     </div>
     <div class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
-      © 2026 Legacy Computers. Laptop Repairs &amp; Computing Accessories.
+      © 2026 Legacy Computers. Laptops, Accessories, Gaming &amp; IT Repairs.
     </div>
   </footer>
 
@@ -327,7 +386,7 @@
     <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
     <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h3 class="font-bold text-lg text-slate-900">Your Accessory Cart</h3>
+        <h3 class="font-bold text-lg text-slate-900">Your Order Cart</h3>
         <button id="close-cart-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -353,145 +412,253 @@
   <script>
     const SHOP_WHATSAPP = "233596333890";
 
+    // 1. Services Data (Text-Only Cards — No Images)
     const servicesData = [
       {
         title: "SSD & RAM Speed Upgrade",
         price: "From ₵120",
         desc: "Upgrade slow hard drives to high-speed NVMe/SATA SSDs with full data migration and fresh Windows setup.",
-        badge: "Most Requested",
-        image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80"
+        badge: "Most Requested"
       },
       {
         title: "Windows, Office & Software",
         price: "₵80",
         desc: "Clean Windows 10/11 installation, Microsoft Office suite, drivers, antivirus, and academic software setup.",
-        badge: "Same Day",
-        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+        badge: "Same Day"
       },
       {
         title: "Hardware Diagnostics & Repair",
         price: "₵50",
         desc: "Motherboard power troubleshooting, no-display checks, fan errors, and hinge reinforcement.",
-        badge: "Precision Lab",
-        image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80"
+        badge: "Precision Lab"
       },
       {
         title: "Screen & Keyboard Replacement",
         price: "From ₵350",
         desc: "Crisp replacement LED/IPS laptop displays and backlit/standard keyboards for major laptop brands.",
-        badge: "OEM Quality",
-        image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
+        badge: "OEM Quality"
       },
       {
         title: "Overheating & Dust Servicing",
         price: "₵100",
         desc: "Deep internal fan cleaning and high-conductivity thermal paste application to stop thermal throttling.",
-        badge: "Recommended",
-        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80"
+        badge: "Recommended"
       },
       {
         title: "Charging Port & Battery Service",
         price: "From ₵150",
         desc: "DC jack repair, USB-C charging diagnostics, and genuine replacement laptop battery testing.",
-        badge: "Tested",
-        image: "https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?auto=format&fit=crop&w=800&q=80"
+        badge: "Tested"
       }
     ];
 
-    const productsData = [
+    // 2. Unified Product Catalog Across Laptops, Accessories & Gaming
+    const catalogData = [
+      // LAPTOPS (HP, Dell, Lenovo, Acer, MacBook)
       {
-        id: "ssd-256",
-        name: "256GB SATA / NVMe SSD",
-        category: "Storage & Drives",
-        price: 380,
-        spec: "High-speed boot & file transfer upgrade",
-        tag: "Best Seller",
-        image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=80"
+        id: "lap-hp-elitebook",
+        section: "Laptops",
+        subCategory: "HP",
+        name: "HP EliteBook 840 G6",
+        price: 4600,
+        spec: "Intel Core i5 (8th Gen) • 16GB RAM • 256GB NVMe SSD • 14\" FHD",
+        tag: "HP Business",
+        image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
       },
       {
-        id: "flash-64",
-        name: "64GB USB 3.2 Flash Drive",
-        category: "Storage & Drives",
-        price: 110,
-        spec: "Metal casing, fast lecture & media backup",
-        tag: "In Stock",
-        image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: "wireless-mouse",
-        name: "Silent Wireless Optical Mouse",
-        category: "Peripherals",
-        price: 85,
-        spec: "2.4GHz nano receiver, ergonomic grip",
-        tag: "Popular",
-        image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: "keyboard-combo",
-        name: "Slim Wireless Keyboard & Mouse",
-        category: "Peripherals",
-        price: 195,
-        spec: "Full-size low-profile keys + wireless mouse",
-        tag: "In Stock",
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: "usbc-hub",
-        name: "5-in-1 USB-C Multiport Hub",
-        category: "Cables & Adapters",
-        price: 180,
-        spec: "HDMI 4K, 3x USB 3.0 & PD pass-through",
+        id: "lap-hp-pavilion",
+        section: "Laptops",
+        subCategory: "HP",
+        name: "HP Pavilion 15",
+        price: 5200,
+        spec: "Intel Core i7 • 16GB RAM • 512GB SSD • Backlit Keyboard",
         tag: "Student Pick",
-        image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=700&q=80"
+        image: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=800&q=80"
       },
       {
-        id: "hdmi-cable",
-        name: "Braided 4K HDMI Cable (2m)",
-        category: "Cables & Adapters",
-        price: 75,
-        spec: "Gold-plated connectors for projectors & monitors",
-        tag: "In Stock",
-        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80"
+        id: "lap-dell-latitude",
+        section: "Laptops",
+        subCategory: "Dell",
+        name: "Dell Latitude 7490",
+        price: 4400,
+        spec: "Intel Core i5 • 16GB RAM • 256GB SSD • Carbon Fiber Chassis",
+        tag: "Dell Pro",
+        image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80"
       },
       {
-        id: "hp-charger",
-        name: "65W Laptop Charger (HP / Dell)",
-        category: "Power & Chargers",
+        id: "lap-lenovo-thinkpad",
+        section: "Laptops",
+        subCategory: "Lenovo",
+        name: "Lenovo ThinkPad T480",
+        price: 4300,
+        spec: "Intel Core i5 • 16GB RAM • 256GB SSD • Dual Battery Support",
+        tag: "Workhorse",
+        image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "lap-acer-aspire",
+        section: "Laptops",
+        subCategory: "Acer",
+        name: "Acer Aspire 5 Slim",
+        price: 4100,
+        spec: "AMD Ryzen 5 / Core i5 • 8GB RAM • 512GB SSD • 15.6\" Display",
+        tag: "Value Pick",
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "lap-macbook-pro",
+        section: "Laptops",
+        subCategory: "MacBook",
+        name: "Apple MacBook Air / Pro (M1)",
+        price: 8800,
+        spec: "Apple M1 Chip • 8GB Unified RAM • 256GB SSD • Retina Display",
+        tag: "MacBook",
+        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // ACCESSORIES (Laptop Chargers, Mice & Keyboards, External HDD & SSD, HDMI, Pendrives, Laptop Bags)
+      {
+        id: "acc-charger-65w",
+        section: "Accessories",
+        subCategory: "Laptop Chargers",
+        name: "65W OEM Laptop Charger (HP / Dell / Lenovo)",
         price: 220,
-        spec: "Blue-pin / barrel tip with surge protection",
+        spec: "Blue-pin, barrel & USB-C laptop adapters with surge protection",
         tag: "Warranty",
-        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80"
+        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
       },
       {
-        id: "laptop-stand",
-        name: "Foldable Aluminum Laptop Stand",
-        category: "Peripherals",
-        price: 140,
-        spec: "6-level height adjustment & heat ventilation",
+        id: "acc-wireless-mouse",
+        section: "Accessories",
+        subCategory: "Mice & Keyboards",
+        name: "Silent Wireless Optical Mouse",
+        price: 85,
+        spec: "2.4GHz USB nano receiver, adjustable DPI, ergonomic grip",
+        tag: "Popular",
+        image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acc-keyboard-combo",
+        section: "Accessories",
+        subCategory: "Mice & Keyboards",
+        name: "Slim Wireless Keyboard & Mouse Set",
+        price: 195,
+        spec: "Full-size low-profile wireless keyboard paired with silent mouse",
         tag: "In Stock",
-        image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=700&q=80"
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acc-ext-ssd",
+        section: "Accessories",
+        subCategory: "External HDD & SSD",
+        name: "500GB Portable External SSD / 1TB HDD",
+        price: 550,
+        spec: "USB 3.2 Gen 2 high-speed shock-resistant external drive",
+        tag: "Fast Backup",
+        image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acc-hdmi-cable",
+        section: "Accessories",
+        subCategory: "HDMI",
+        name: "Braided 4K High-Speed HDMI Cable (2m)",
+        price: 75,
+        spec: "Gold-plated connectors for monitors, TVs & lecture projectors",
+        tag: "In Stock",
+        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acc-pendrive-64",
+        section: "Accessories",
+        subCategory: "Pendrives",
+        name: "64GB / 128GB Metal USB 3.2 Pendrive",
+        price: 110,
+        spec: "Compact metal flash drive for assignments, software & media",
+        tag: "Best Seller",
+        image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "acc-laptop-bag",
+        section: "Accessories",
+        subCategory: "Laptop Bags",
+        name: "Water-Resistant 15.6\" Laptop Backpack",
+        price: 260,
+        spec: "Padded shockproof laptop compartment + charger & notebook pockets",
+        tag: "Campus Pick",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // GAMING (Consoles: PS5, PS4, PS3, Xbox 360 & Controllers)
+      {
+        id: "game-ps5",
+        section: "Gaming",
+        subCategory: "Consoles",
+        name: "PlayStation 5 (PS5) Console",
+        price: 7800,
+        spec: "825GB Ultra-High-Speed SSD • 4K 120Hz • Includes 1 DualSense Pad",
+        tag: "Next-Gen",
+        image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "game-ps4",
+        section: "Gaming",
+        subCategory: "Consoles",
+        name: "PlayStation 4 (PS4 Slim / Pro) 500GB–1TB",
+        price: 3400,
+        spec: "Clean tested console with HDMI, power cable & wireless controller",
+        tag: "Popular",
+        image: "https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "game-ps3",
+        section: "Gaming",
+        subCategory: "Consoles",
+        name: "PlayStation 3 (PS3 Super Slim) 500GB",
+        price: 1550,
+        spec: "Loaded & tested • Includes power cable, HDMI & wireless pad",
+        tag: "Classic",
+        image: "https://images.unsplash.com/photo-1592155931584-901ac15763e3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "game-xbox360",
+        section: "Gaming",
+        subCategory: "Consoles",
+        name: "Xbox 360 Slim Console Bundle",
+        price: 1450,
+        spec: "250GB storage • Includes power brick, HDMI & wireless controller",
+        tag: "Bundle",
+        image: "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "game-controllers",
+        section: "Gaming",
+        subCategory: "Controllers",
+        name: "PS5 DualSense / PS4 DualShock / Xbox Controllers",
+        price: 320,
+        spec: "Responsive analog sticks & triggers • Wireless & PC/Console compatible",
+        tag: "In Stock",
+        image: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80"
       }
     ];
 
     let cart = JSON.parse(localStorage.getItem("legacy_computers_cart") || "[]");
-    let activeCategory = "All";
+    let activeLaptopFilter = "All";
+    let activeAccessoryFilter = "All";
+    let activeGamingFilter = "All";
 
-    // Render Services with Images
+    // Render Services (Clean, Structured, No Images)
     const servicesGrid = document.getElementById("services-grid");
     servicesGrid.innerHTML = servicesData.map(service => `
-      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between group">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between">
         <div>
-          <div class="relative h-44 bg-slate-200 overflow-hidden">
-            <img src="${service.image}" alt="${service.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-            <span class="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-900/85 text-white backdrop-blur-xs">${service.badge}</span>
-            <span class="absolute bottom-3 right-3 text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 shadow-xs">${service.price}</span>
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">${service.badge}</span>
+            <span class="text-sm font-extrabold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">${service.price}</span>
           </div>
-          <div class="p-5">
-            <h3 class="text-base font-bold text-slate-900 mb-1.5">${service.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${service.desc}</p>
-          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-2">${service.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${service.desc}</p>
         </div>
-        <div class="px-5 pb-5 pt-3 border-t border-slate-100">
+        <div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between">
           <a href="#book-repair" onclick="selectRepairService('${service.title.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800">
             Book This Service →
           </a>
@@ -499,49 +666,80 @@
       </div>
     `).join("");
 
-    // Render Products with Images
-    function renderProducts() {
-      const grid = document.getElementById("products-grid");
-      const filtered = activeCategory === "All"
-        ? productsData
-        : productsData.filter(p => p.category === activeCategory);
-
-      grid.innerHTML = filtered.map(product => `
-        <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/90 flex flex-col justify-between hover:bg-white hover:shadow-md transition-all group">
+    // Reusable Product Card Builder with Safe Image Fallback
+    function buildProductCard(item, cardBg = "bg-slate-50") {
+      return `
+        <div class="${cardBg} rounded-2xl overflow-hidden border border-slate-200/90 flex flex-col justify-between hover:bg-white hover:shadow-md transition-all group">
           <div>
-            <div class="relative h-40 bg-slate-200 overflow-hidden">
-              <img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/95 text-slate-800 shadow-xs">${product.tag}</span>
+            <div class="relative h-48 bg-slate-200 overflow-hidden">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23e2e8f0%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23475569%22>${encodeURIComponent(item.subCategory)}</text></svg>';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/85 text-white">${item.subCategory}</span>
+              <span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/95 text-slate-800 shadow-xs">${item.tag}</span>
             </div>
-            <div class="p-4">
-              <span class="text-[11px] font-semibold text-blue-600 block mb-1">${product.category}</span>
-              <h3 class="font-bold text-slate-900 text-sm mb-1">${product.name}</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">${product.spec}</p>
+            <div class="p-5">
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">${item.name}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${item.spec}</p>
             </div>
           </div>
 
-          <div class="px-4 pb-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-            <span class="text-base font-extrabold text-slate-900">₵${product.price.toFixed(2)}</span>
-            <button type="button" onclick="addToCart('${product.id}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition-colors">
-              + Add
+          <div class="px-5 pb-5 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <span class="text-base font-extrabold text-slate-900">₵${item.price.toLocaleString("en-US", { minimumFractionDigits: 2 })}</span>
+            <button type="button" onclick="addToCart('${item.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition-colors">
+              + Add to Cart
             </button>
           </div>
         </div>
-      `).join("");
+      `;
     }
 
-    // Category Filter Buttons
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.classList.remove("bg-slate-900", "text-white");
-          b.classList.add("bg-slate-100", "text-slate-700");
+    function renderSectionGrid(gridId, sectionName, activeSub, cardBg) {
+      const grid = document.getElementById(gridId);
+      const items = catalogData.filter(item =>
+        item.section === sectionName && (activeSub === "All" || item.subCategory === activeSub)
+      );
+      grid.innerHTML = items.map(item => buildProductCard(item, cardBg)).join("");
+    }
+
+    function renderAllCatalog() {
+      renderSectionGrid("laptops-grid", "Laptops", activeLaptopFilter, "bg-slate-50");
+      renderSectionGrid("accessories-grid", "Accessories", activeAccessoryFilter, "bg-white");
+      renderSectionGrid("gaming-grid", "Gaming", activeGamingFilter, "bg-slate-50");
+    }
+
+    // Wire Sub-Category Filter Buttons
+    function setupFilters(btnSelector, inactiveClasses, onSelect) {
+      document.querySelectorAll(btnSelector).forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(btnSelector).forEach(b => {
+            b.classList.remove("bg-slate-900", "text-white");
+            inactiveClasses.forEach(cls => b.classList.add(cls));
+          });
+          inactiveClasses.forEach(cls => btn.classList.remove(cls));
+          btn.classList.add("bg-slate-900", "text-white");
+          onSelect(btn.dataset.sub);
         });
-        btn.classList.remove("bg-slate-100", "text-slate-700");
-        btn.classList.add("bg-slate-900", "text-white");
-        activeCategory = btn.dataset.category;
-        renderProducts();
       });
+    }
+
+    setupFilters(".laptop-filter-btn", ["bg-slate-100", "text-slate-700"], sub => {
+      activeLaptopFilter = sub;
+      renderSectionGrid("laptops-grid", "Laptops", activeLaptopFilter, "bg-slate-50");
+    });
+
+    setupFilters(".acc-filter-btn", ["bg-white", "border", "border-slate-200", "text-slate-700"], sub => {
+      activeAccessoryFilter = sub;
+      renderSectionGrid("accessories-grid", "Accessories", activeAccessoryFilter, "bg-white");
+    });
+
+    setupFilters(".game-filter-btn", ["bg-slate-100", "text-slate-700"], sub => {
+      activeGamingFilter = sub;
+      renderSectionGrid("gaming-grid", "Gaming", activeGamingFilter, "bg-slate-50");
     });
 
     // Cart Management
@@ -555,7 +753,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        const product = productsData.find(p => p.id === productId);
+        const product = catalogData.find(p => p.id === productId);
         if (product) cart.push({ ...product, qty: 1 });
       }
       saveCart();
@@ -575,7 +773,7 @@
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
       document.getElementById("cart-badge").textContent = totalCount;
-      document.getElementById("cart-subtotal").textContent = `₵${subtotal.toFixed(2)}`;
+      document.getElementById("cart-subtotal").textContent = `₵${subtotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
 
       const container = document.getElementById("cart-items-container");
       const checkoutBtn = document.getElementById("whatsapp-checkout-btn");
@@ -584,7 +782,7 @@
         container.innerHTML = `
           <div class="text-center py-12 space-y-2">
             <p class="text-sm font-semibold text-slate-700">Your cart is empty</p>
-            <p class="text-xs text-slate-500">Add SSDs, chargers, mice, or cables from the catalog to order via WhatsApp.</p>
+            <p class="text-xs text-slate-500">Add laptops, accessories, or gaming gear to order via WhatsApp.</p>
           </div>
         `;
         checkoutBtn.disabled = true;
@@ -595,13 +793,13 @@
       container.innerHTML = cart.map(item => `
         <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
           <div class="flex items-center gap-3">
-            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border border-slate-200" />
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" />
             <div>
-              <h4 class="text-sm font-bold text-slate-900">${item.name}</h4>
-              <p class="text-xs text-slate-500">₵${item.price.toFixed(2)} each</p>
+              <h4 class="text-sm font-bold text-slate-900 leading-snug">${item.name}</h4>
+              <p class="text-xs text-slate-500">₵${item.price.toLocaleString("en-US", { minimumFractionDigits: 2 })} each</p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100">−</button>
             <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
             <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100">+</button>
@@ -631,14 +829,14 @@
     // WhatsApp Cart Checkout
     document.getElementById("whatsapp-checkout-btn").addEventListener("click", () => {
       if (cart.length === 0) return;
-      const lines = cart.map(item => `• ${item.qty}x ${item.name} — ₵${(item.price * item.qty).toFixed(2)}`);
+      const lines = cart.map(item => `• ${item.qty}x ${item.name} (${item.section}) — ₵${(item.price * item.qty).toLocaleString("en-US", { minimumFractionDigits: 2 })}`);
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const message = [
-        "Hello Legacy Computers! I would like to order these computer accessories:",
+        "Hello Legacy Computers! I would like to order these items:",
         "",
         ...lines,
         "",
-        `Estimated Total: ₵${subtotal.toFixed(2)}`,
+        `Estimated Total: ₵${subtotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}`,
         "Pickup / Campus Delivery: Near KAAF University"
       ].join("\n");
 
@@ -683,7 +881,7 @@
     });
 
     // Initialize
-    renderProducts();
+    renderAllCatalog();
     updateCartUI();
   </script>
 </body>
