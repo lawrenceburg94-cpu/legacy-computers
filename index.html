@@ -1,658 +1,690 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legacy Computers | Campus Laptop Repairs, Software & Accessories</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#172033',
-                            950: '#0a0f1c',
-                        },
-                        electric: {
-                            50: '#eff8ff',
-                            100: '#dbeefe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legacy Computers — Computer Shop &amp; IT Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-blue-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">Legacy</span>
+          <span class="font-semibold text-lg tracking-tight text-blue-600">Computers</span>
+        </div>
+      </a>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo & Name -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-sky-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
-                        <i data-lucide="cpu" class="w-5 h-5 text-cyan-300"></i>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 leading-none">Legacy Computers</span>
-                        <span class="text-[11px] font-medium text-slate-500 tracking-wide mt-0.5 hidden sm:block">Campus Repairs & Accessories</span>
-                    </div>
-                </a>
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-slate-900 transition-colors">Services</a>
+        <a href="#accessories" class="hover:text-slate-900 transition-colors">Accessories</a>
+        <a href="#book-repair" class="hover:text-slate-900 transition-colors">Book a Repair</a>
+        <a href="#location" class="hover:text-slate-900 transition-colors">Contact</a>
+      </nav>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Services</a>
-                    <a href="#accessories" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Accessories</a>
-                    <a href="#book-repair" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Book a Repair</a>
-                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Contact</a>
-                </nav>
+      <!-- Cart & Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Cart</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-blue-500 text-white">0</span>
+        </button>
 
-                <!-- Cart & Mobile Menu Actions -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Cart Drawer Trigger -->
-                    <button onclick="toggleCart(true)" aria-label="Open Shopping Cart" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-800 hover:text-sky-700 border border-slate-200/70 transition-all flex items-center gap-2 group">
-                        <i data-lucide="shopping-bag" class="w-5 h-5 text-slate-700 group-hover:text-sky-600 transition-colors"></i>
-                        <span class="hidden sm:inline text-sm font-semibold">Cart</span>
-                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold text-white bg-sky-600 rounded-full shadow-sm">0</span>
-                    </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
 
-                    <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors">
-                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
-                    </button>
-                </div>
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#services" class="block py-1.5 hover:text-blue-600">Services</a>
+      <a href="#accessories" class="block py-1.5 hover:text-blue-600">Accessories</a>
+      <a href="#book-repair" class="block py-1.5 hover:text-blue-600">Book a Repair</a>
+      <a href="#location" class="block py-1.5 hover:text-blue-600">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          <span>Campus Laptop Repairs, Software &amp; Computing Accessories</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+          Keep Your Tech Running at Peak Speed.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+          Fast, transparent laptop hardware repairs, clean OS &amp; software installations, and genuine computing accessories tailored for students and professionals near KAAF University Campus.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#accessories" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
+            Shop Accessories
+          </a>
+          <a href="#book-repair" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Book a Repair
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100 max-w-lg">
+          <div>
+            <p class="text-lg sm:text-xl font-bold text-slate-900">Same-Day</p>
+            <p class="text-xs text-slate-500">Diagnostics &amp; OS Setup</p>
+          </div>
+          <div>
+            <p class="text-lg sm:text-xl font-bold text-slate-900">100% Tested</p>
+            <p class="text-xs text-slate-500">Quality Parts &amp; Gear</p>
+          </div>
+          <div>
+            <p class="text-lg sm:text-xl font-bold text-slate-900">Student-Friendly</p>
+            <p class="text-xs text-slate-500">Transparent GHS Pricing</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Diagnostics Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-slate-800 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
             </div>
-        </div>
+            <span class="text-[11px] font-mono tracking-wider text-blue-400">LEGACY_DIAGNOSTICS v2.6</span>
+          </div>
 
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
-            <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600">Services</a>
-            <a href="#accessories" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600">Accessories</a>
-            <a href="#book-repair" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600">Book a Repair</a>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600">Contact</a>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-white border-b border-slate-200/80">
-        <!-- Subtle Tech Grid & Glow Background -->
-        <div class="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-60"></div>
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Content -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs sm:text-sm font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
-                        Campus Laptop Repairs, Software & Computing Accessories
-                    </div>
-
-                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-                        Keep Your Tech Running at <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-cyan-500">Peak Speed.</span>
-                    </h1>
-
-                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Fast, transparent laptop hardware repairs, clean OS & software installations, and genuine computing accessories tailored for students and professionals near KAAF University Campus.
-                    </p>
-
-                    <!-- Primary CTAs -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-                        <a href="#accessories" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sky-600/20 transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                            Shop Accessories
-                        </a>
-                        <a href="#book-repair" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="wrench" class="w-4 h-4 text-cyan-400"></i>
-                            Book a Repair
-                        </a>
-                    </div>
-
-                    <!-- Trust Highlights -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <p class="text-lg sm:text-xl font-bold text-slate-900">Same-Day</p>
-                            <p class="text-xs text-slate-500">Diagnostics & OS Setup</p>
-                        </div>
-                        <div>
-                            <p class="text-lg sm:text-xl font-bold text-slate-900">100% Tested</p>
-                            <p class="text-xs text-slate-500">Quality Parts & Gear</p>
-                        </div>
-                        <div>
-                            <p class="text-lg sm:text-xl font-bold text-slate-900">Student-Friendly</p>
-                            <p class="text-xs text-slate-500">Transparent GHS Pricing</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Visual Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl bg-slate-900 p-6 sm:p-8 text-white shadow-2xl border border-slate-800">
-                        <div class="flex items-center justify-between pb-5 mb-5 border-b border-slate-800">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                            </div>
-                            <span class="text-xs font-mono text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded-md border border-cyan-800/50">LEGACY_DIAGNOSTICS v2.6</span>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-lg bg-sky-500/20 text-sky-400">
-                                        <i data-lucide="hard-drive" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-semibold">NVMe SSD Upgrade</p>
-                                        <p class="text-xs text-slate-400">Boot speed boost up to 5x faster</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs font-semibold text-emerald-400 bg-emerald-950/70 px-2.5 py-1 rounded-full">Ready</span>
-                            </div>
-
-                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-lg bg-cyan-500/20 text-cyan-400">
-                                        <i data-lucide="battery-charging" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-semibold">OEM Battery & Screen Swap</p>
-                                        <p class="text-xs text-slate-400">HP, Dell, Lenovo, MacBook & Asus</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs font-semibold text-sky-400 bg-sky-950/70 px-2.5 py-1 rounded-full">In Stock</span>
-                            </div>
-
-                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-2 rounded-lg bg-indigo-500/20 text-indigo-400">
-                                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-semibold">Windows 11 + Office Suite</p>
-                                        <p class="text-xs text-slate-400">Clean install, drivers & antivirus</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs font-semibold text-cyan-300 bg-cyan-950/70 px-2.5 py-1 rounded-full">₵100</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                            <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i> Near KAAF University Campus</span>
-                            <a href="https://wa.me/233596333890" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1">
-                                Chat Now <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold">NVMe SSD Upgrade</p>
+                <p class="text-xs text-slate-400">Boot speed boost up to 5x faster</p>
+              </div>
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded-lg">Ready</span>
             </div>
-        </div>
-    </section>
 
-    <!-- Laptop & Software Services Section -->
-    <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold">OEM Battery &amp; Screen Swap</p>
+                <p class="text-xs text-slate-400">HP, Dell, Lenovo, MacBook &amp; Asus</p>
+              </div>
+              <span class="text-xs font-semibold text-blue-400 bg-blue-950 px-2.5 py-1 rounded-lg">In Stock</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold">Windows 11 + Office Suite</p>
+                <p class="text-xs text-slate-400">Clean install, drivers &amp; antivirus</p>
+              </div>
+              <span class="text-xs font-bold text-slate-200">₵80</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Near KAAF University Campus</span>
+            <a href="https://wa.me/233596333890" target="_blank" rel="noopener" class="text-blue-400 font-semibold hover:underline">Chat Now →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Laptop Repair & IT Services Section -->
+  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Expert IT Support</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Laptop &amp; Software Services</h2>
+        <p class="text-sm text-slate-600 mt-1.5 max-w-xl">
+          Transparent starting rates in Ghana Cedis (₵). Select any service below to pre-fill your repair booking request.
+        </p>
+      </div>
+      <span class="text-xs font-medium text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-end">
+        Free basic inspection when you book a repair
+      </span>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid"></div>
+  </section>
+
+  <!-- Computer Accessories Catalog -->
+  <section id="accessories" class="bg-white border-y border-slate-200/80 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tech Store</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Computing Accessories</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Essential drives, peripherals, adapters, and chargers tested for reliability.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="category-filters">
+          <button data-category="All" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors">All Items</button>
+          <button data-category="Storage & Drives" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Storage &amp; Drives</button>
+          <button data-category="Peripherals" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Peripherals</button>
+          <button data-category="Cables & Adapters" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Cables &amp; Adapters</button>
+          <button data-category="Power & Chargers" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Power &amp; Chargers</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- Book a Laptop Repair Section -->
+  <section id="book-repair" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid lg:grid-cols-12">
+      <div class="lg:col-span-5 bg-slate-900 text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Quick Booking</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Book a Laptop Diagnosis or Upgrade</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Tell us your laptop model and what issue you are facing. Your booking details are sent directly to our WhatsApp service desk for an instant quote and drop-off slot.
+          </p>
+        </div>
+
+        <div class="space-y-3 text-sm text-slate-300 pt-4 border-t border-slate-800">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 font-bold">1</span>
+            <span>Select service &amp; enter laptop model</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 font-bold">2</span>
+            <span>Confirm quote via WhatsApp</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 font-bold">3</span>
+            <span>Drop off near KAAF University campus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 p-8 sm:p-10">
+        <form id="repair-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Expert IT Support</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 tracking-tight">Laptop & Software Services</h2>
-                <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
-                    Transparent starting rates in Ghana Cedis (₵). Select any service below to pre-fill your repair booking request.
-                </p>
+              <label for="cust-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name *</label>
+              <input id="cust-name" type="text" required placeholder="e.g., Kwame Mensah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
             </div>
-            <div class="text-xs sm:text-sm text-slate-500 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
-                <span class="font-semibold text-slate-800">Free</span> basic inspection when you book a repair
+            <div>
+              <label for="cust-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Phone / WhatsApp Number *</label>
+              <input id="cust-phone" type="tel" required placeholder="e.g., 055 123 4567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
             </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="laptop-model" class="block text-xs font-semibold text-slate-700 mb-1.5">Laptop Brand &amp; Model *</label>
+              <input id="laptop-model" type="text" required placeholder="e.g., HP EliteBook 840 G5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label for="service-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Service Needed *</label>
+              <select id="service-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-blue-600">
+                <option value="Hardware Diagnostics & Fault Check">Hardware Diagnostics &amp; Fault Check</option>
+                <option value="SSD & RAM Speed Upgrade">SSD &amp; RAM Speed Upgrade</option>
+                <option value="Windows, Office & Software">Windows, Office &amp; Software</option>
+                <option value="Screen & Keyboard Replacement">Screen &amp; Keyboard Replacement</option>
+                <option value="Overheating & Dust Servicing">Overheating &amp; Dust Servicing</option>
+                <option value="Charging Port & Battery Service">Charging Port &amp; Battery Service</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="issue-notes" class="block text-xs font-semibold text-slate-700 mb-1.5">Describe the Issue</label>
+            <textarea id="issue-notes" rows="3" placeholder="Briefly describe what happened (e.g., laptop runs slow, won't charge, cracked display)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
+            <span>Send Booking on WhatsApp</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <div id="booking-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Location & Footer -->
+  <footer id="location" class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-lg text-white">Legacy</span>
+          <span class="font-semibold text-lg text-blue-400">Computers</span>
         </div>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Dedicated laptop hardware repair lab, software center, and computer accessory shop serving students and residents around KAAF University.
+        </p>
+      </div>
 
-        <!-- Services Grid -->
-        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Populated dynamically via JavaScript -->
+      <div class="space-y-2 text-sm">
+        <h3 class="font-bold text-white uppercase text-xs tracking-wider">Shop &amp; Hours</h3>
+        <p class="text-slate-400">Location: Near KAAF University Campus, Fetteh Kakraba / Buduburam</p>
+        <p class="text-slate-400">Mon – Sat: 8:30 AM – 7:30 PM</p>
+        <p class="text-slate-400">Sunday: Appointments via WhatsApp</p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <h3 class="font-bold text-white uppercase text-xs tracking-wider">Direct Contact</h3>
+        <p class="text-slate-400">WhatsApp Orders &amp; Repairs: <strong class="text-white">+233 59 633 3890</strong></p>
+        <a href="https://wa.me/233596333890?text=Hello%20Legacy%20Computers%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 transition-colors">
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+      © 2026 Legacy Computers. Laptop Repairs &amp; Computing Accessories.
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900">Your Accessory Cart</h3>
+        <button id="close-cart-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <div class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600 font-medium">Estimated Subtotal</span>
+          <span id="cart-subtotal" class="text-lg font-extrabold text-slate-900">₵0.00</span>
         </div>
-    </section>
+        <button id="whatsapp-checkout-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          Order Cart via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
 
-    <!-- Computing Accessories Catalog Section -->
-    <section id="accessories" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Tech Store</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 tracking-tight">Computing Accessories</h2>
-                    <p class="text-slate-600 mt-2 max-w-xl text-sm sm:text-base">
-                        Essential drives, peripherals, adapters, and chargers tested for reliability. Add items to your cart and checkout easily on WhatsApp.
-                    </p>
-                </div>
+  <script>
+    const SHOP_WHATSAPP = "233596333890";
 
-                <!-- Category Filter Tabs -->
-                <div id="category-tabs" class="flex flex-wrap gap-2">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
+    const servicesData = [
+      {
+        title: "SSD & RAM Speed Upgrade",
+        price: "From ₵120",
+        desc: "Upgrade slow hard drives to high-speed NVMe/SATA SSDs with full data migration and fresh Windows setup.",
+        badge: "Most Requested",
+        image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Windows, Office & Software",
+        price: "₵80",
+        desc: "Clean Windows 10/11 installation, Microsoft Office suite, drivers, antivirus, and academic software setup.",
+        badge: "Same Day",
+        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Hardware Diagnostics & Repair",
+        price: "₵50",
+        desc: "Motherboard power troubleshooting, no-display checks, fan errors, and hinge reinforcement.",
+        badge: "Precision Lab",
+        image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Screen & Keyboard Replacement",
+        price: "From ₵350",
+        desc: "Crisp replacement LED/IPS laptop displays and backlit/standard keyboards for major laptop brands.",
+        badge: "OEM Quality",
+        image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Overheating & Dust Servicing",
+        price: "₵100",
+        desc: "Deep internal fan cleaning and high-conductivity thermal paste application to stop thermal throttling.",
+        badge: "Recommended",
+        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Charging Port & Battery Service",
+        price: "From ₵150",
+        desc: "DC jack repair, USB-C charging diagnostics, and genuine replacement laptop battery testing.",
+        badge: "Tested",
+        image: "https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
 
-            <!-- Products Grid -->
-            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Populated dynamically via JavaScript -->
-            </div>
+    const productsData = [
+      {
+        id: "ssd-256",
+        name: "256GB SATA / NVMe SSD",
+        category: "Storage & Drives",
+        price: 380,
+        spec: "High-speed boot & file transfer upgrade",
+        tag: "Best Seller",
+        image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "flash-64",
+        name: "64GB USB 3.2 Flash Drive",
+        category: "Storage & Drives",
+        price: 110,
+        spec: "Metal casing, fast lecture & media backup",
+        tag: "In Stock",
+        image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "wireless-mouse",
+        name: "Silent Wireless Optical Mouse",
+        category: "Peripherals",
+        price: 85,
+        spec: "2.4GHz nano receiver, ergonomic grip",
+        tag: "Popular",
+        image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "keyboard-combo",
+        name: "Slim Wireless Keyboard & Mouse",
+        category: "Peripherals",
+        price: 195,
+        spec: "Full-size low-profile keys + wireless mouse",
+        tag: "In Stock",
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "usbc-hub",
+        name: "5-in-1 USB-C Multiport Hub",
+        category: "Cables & Adapters",
+        price: 180,
+        spec: "HDMI 4K, 3x USB 3.0 & PD pass-through",
+        tag: "Student Pick",
+        image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "hdmi-cable",
+        name: "Braided 4K HDMI Cable (2m)",
+        category: "Cables & Adapters",
+        price: 75,
+        spec: "Gold-plated connectors for projectors & monitors",
+        tag: "In Stock",
+        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "hp-charger",
+        name: "65W Laptop Charger (HP / Dell)",
+        category: "Power & Chargers",
+        price: 220,
+        spec: "Blue-pin / barrel tip with surge protection",
+        tag: "Warranty",
+        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "laptop-stand",
+        name: "Foldable Aluminum Laptop Stand",
+        category: "Peripherals",
+        price: 140,
+        spec: "6-level height adjustment & heat ventilation",
+        tag: "In Stock",
+        image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("legacy_computers_cart") || "[]");
+    let activeCategory = "All";
+
+    // Render Services with Images
+    const servicesGrid = document.getElementById("services-grid");
+    servicesGrid.innerHTML = servicesData.map(service => `
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between group">
+        <div>
+          <div class="relative h-44 bg-slate-200 overflow-hidden">
+            <img src="${service.image}" alt="${service.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-900/85 text-white backdrop-blur-xs">${service.badge}</span>
+            <span class="absolute bottom-3 right-3 text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 shadow-xs">${service.price}</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">${service.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${service.desc}</p>
+          </div>
         </div>
-    </section>
-
-    <!-- Book a Repair / Service Section -->
-    <section id="book-repair" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <!-- Left Info Column -->
-            <div class="lg:col-span-5 space-y-6">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Fast Turnaround</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 tracking-tight">Book a Repair or Service</h2>
-                    <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
-                        Having trouble with a slow laptop, cracked display, dead battery, or missing software? Fill out the quick form and send your request directly to our technician on WhatsApp.
-                    </p>
-                </div>
-
-                <div class="space-y-4">
-                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="clock" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">Quick Campus Drop-off & Pickup</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Conveniently located near KAAF University Campus for fast student & staff service.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                        <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">No Surprises Pricing</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">We confirm exact part availability and final cost in GHS (₵) before starting hardware repairs.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Booking Form Column -->
-            <div class="lg:col-span-7">
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-200/90">
-                    <form id="repair-form" onsubmit="handleRepairSubmit(event)" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="customer-name" class="block text-sm font-semibold text-slate-800 mb-1.5">Full Name *</label>
-                                <input type="text" id="customer-name" required placeholder="e.g., Kwame Mensah" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                            </div>
-                            <div>
-                                <label for="customer-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">Phone / WhatsApp Number *</label>
-                                <input type="tel" id="customer-phone" required placeholder="e.g., 059 123 4567" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="laptop-model" class="block text-sm font-semibold text-slate-800 mb-1.5">Laptop Brand & Model *</label>
-                                <input type="text" id="laptop-model" required placeholder="e.g., HP EliteBook 840 G5 / Dell Latitude" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                            </div>
-                            <div>
-                                <label for="service-type" class="block text-sm font-semibold text-slate-800 mb-1.5">Service Type *</label>
-                                <select id="service-type" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                                    <option value="Screen & Battery Replacement">Screen & Battery Replacement (From ₵350)</option>
-                                    <option value="OS & Software Installation">OS & Software Installation (From ₵100)</option>
-                                    <option value="SSD & RAM Upgrades">SSD & RAM Upgrades (From ₵250)</option>
-                                    <option value="System Diagnostics & Optimization">System Diagnostics & Optimization (From ₵80)</option>
-                                    <option value="Keyboard, Hinge & Port Repair">Keyboard, Hinge & Port Repair (From ₵200)</option>
-                                    <option value="Virus Removal & Data Recovery">Virus Removal & Data Recovery (From ₵120)</option>
-                                    <option value="Other / General Inquiry">Other / General Inquiry</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="issue-description" class="block text-sm font-semibold text-slate-800 mb-1.5">Issue Description *</label>
-                            <textarea id="issue-description" rows="4" required placeholder="Describe what's happening with your laptop (e.g., won't turn on, battery drains quickly, need Windows 11 & Microsoft Office installed)..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-600/20 transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                            Send Booking via WhatsApp
-                        </button>
-                    </form>
-
-                    <!-- Instant Confirmation Banner (hidden until submitted) -->
-                    <div id="booking-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
-                            <div>
-                                <p class="font-bold">Booking Prepared & Opening WhatsApp!</p>
-                                <p class="text-emerald-700 mt-1">If WhatsApp did not open automatically, <a id="manual-booking-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-emerald-900">click here to send your repair request</a>.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="px-5 pb-5 pt-3 border-t border-slate-100">
+          <a href="#book-repair" onclick="selectRepairService('${service.title.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800">
+            Book This Service →
+          </a>
         </div>
-    </section>
+      </div>
+    `).join("");
 
-    <!-- Minimalist Footer -->
-    <footer id="contact" class="bg-slate-900 text-slate-300 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
-                <!-- Brand -->
-                <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-sky-600 flex items-center justify-center text-white">
-                            <i data-lucide="cpu" class="w-5 h-5 text-cyan-200"></i>
-                        </div>
-                        <span class="text-xl font-bold text-white tracking-tight">Legacy Computers</span>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
-                        Campus Laptop Repairs, Software & Computing Accessories. Reliable tech support built for speed and transparency.
-                    </p>
-                </div>
+    // Render Products with Images
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const filtered = activeCategory === "All"
+        ? productsData
+        : productsData.filter(p => p.category === activeCategory);
 
-                <!-- Location & Hours -->
-                <div class="space-y-3">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Location & Hours</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li class="flex items-start gap-2.5">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                            <span>Near KAAF University Campus, Fetteh Kakraba / Buduburam Axis, Ghana</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i data-lucide="clock" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                            <span>Mon – Sat: 8:30 AM – 7:00 PM<br>Sunday: By Appointment</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Direct Contact -->
-                <div class="space-y-3">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Direct Support</h4>
-                    <p class="text-sm text-slate-400">
-                        Need urgent hardware help or want to check accessory stock? Reach us directly on WhatsApp.
-                    </p>
-                    <div class="pt-1">
-                        <a href="https://wa.me/233596333890?text=Hello%20Legacy%20Computers!%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950/50 transition-all">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            WhatsApp: +233 59 633 3890
-                        </a>
-                    </div>
-                </div>
+      grid.innerHTML = filtered.map(product => `
+        <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/90 flex flex-col justify-between hover:bg-white hover:shadow-md transition-all group">
+          <div>
+            <div class="relative h-40 bg-slate-200 overflow-hidden">
+              <img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/95 text-slate-800 shadow-xs">${product.tag}</span>
             </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; <span id="current-year"></span> Legacy Computers. All rights reserved.</p>
-                <div class="flex items-center gap-6">
-                    <a href="#services" class="hover:text-slate-300 transition-colors">Services</a>
-                    <a href="#accessories" class="hover:text-slate-300 transition-colors">Accessories</a>
-                    <a href="#book-repair" class="hover:text-slate-300 transition-colors">Book a Repair</a>
-                </div>
+            <div class="p-4">
+              <span class="text-[11px] font-semibold text-blue-600 block mb-1">${product.category}</span>
+              <h3 class="font-bold text-slate-900 text-sm mb-1">${product.name}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">${product.spec}</p>
             </div>
-        </div>
-    </footer>
+          </div>
 
-    <!-- Interactive Shopping Cart Drawer -->
-    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
-    <aside id="cart-drawer" aria-label="Shopping Cart" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
-        <!-- Drawer Header -->
-        <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
-            <div class="flex items-center gap-2.5">
-                <i data-lucide="shopping-bag" class="w-5 h-5 text-sky-600"></i>
-                <h3 class="text-lg font-bold text-slate-900">Your Cart</h3>
-                <span id="drawer-item-count" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">0 items</span>
-            </div>
-            <button onclick="toggleCart(false)" aria-label="Close Cart" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
+          <div class="px-4 pb-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+            <span class="text-base font-extrabold text-slate-900">₵${product.price.toFixed(2)}</span>
+            <button type="button" onclick="addToCart('${product.id}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition-colors">
+              + Add
             </button>
+          </div>
         </div>
+      `).join("");
+    }
 
-        <!-- Cart Items List -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Populated via JavaScript -->
-        </div>
+    // Category Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-slate-900", "text-white");
+          b.classList.add("bg-slate-100", "text-slate-700");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-700");
+        btn.classList.add("bg-slate-900", "text-white");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
 
-        <!-- Cart Footer -->
-        <div id="cart-footer" class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
-            <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-sm text-slate-600">
-                    <span>Delivery / Campus Pickup</span>
-                    <span class="font-medium text-slate-800">Confirmed on WhatsApp</span>
-                </div>
-                <div class="flex items-center justify-between text-lg font-extrabold text-slate-900 pt-2 border-t border-slate-200/80">
-                    <span>Subtotal</span>
-                    <span id="cart-subtotal" class="text-sky-600">₵0.00</span>
-                </div>
+    // Cart Management
+    function saveCart() {
+      localStorage.setItem("legacy_computers_cart", JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = productsData.find(p => p.id === productId);
+        if (product) cart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      openCart();
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById("cart-badge").textContent = totalCount;
+      document.getElementById("cart-subtotal").textContent = `₵${subtotal.toFixed(2)}`;
+
+      const container = document.getElementById("cart-items-container");
+      const checkoutBtn = document.getElementById("whatsapp-checkout-btn");
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-2">
+            <p class="text-sm font-semibold text-slate-700">Your cart is empty</p>
+            <p class="text-xs text-slate-500">Add SSDs, chargers, mice, or cables from the catalog to order via WhatsApp.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+          <div class="flex items-center gap-3">
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border border-slate-200" />
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">${item.name}</h4>
+              <p class="text-xs text-slate-500">₵${item.price.toFixed(2)} each</p>
             </div>
-
-            <button id="whatsapp-checkout-btn" onclick="checkoutViaWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
-                <i data-lucide="message-circle" class="w-5 h-5"></i>
-                Order via WhatsApp
-            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100">−</button>
+            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100">+</button>
+          </div>
         </div>
-    </aside>
+      `).join("");
+    }
 
-    <!-- Application Logic -->
-    <script>
-        const WHATSAPP_NUMBER = "233596333890";
+    // Drawer Controls
+    const cartDrawer = document.getElementById("cart-drawer");
+    function openCart() {
+      cartDrawer.classList.remove("hidden");
+    }
+    function closeCart() {
+      cartDrawer.classList.add("hidden");
+    }
 
-        // 1. Services Data
-        const servicesData = [
-            {
-                id: "screen-battery",
-                title: "Screen & Battery Replacement",
-                price: "From ₵350",
-                icon: "battery-charging",
-                description: "Crisp replacement LCD/LED displays and long-lasting OEM-grade batteries for HP, Dell, Lenovo, Asus, and MacBooks.",
-                turnaround: "Same Day / 24 Hrs"
-            },
-            {
-                id: "os-software",
-                title: "OS & Software Installation",
-                price: "From ₵100",
-                icon: "disc",
-                description: "Clean Windows 10/11 or macOS installation, Microsoft Office, Engineering/Design tools, drivers, and system activation.",
-                turnaround: "1 – 2 Hours"
-            },
-            {
-                id: "ssd-ram",
-                title: "SSD & RAM Upgrades",
-                price: "From ₵250",
-                icon: "cpu",
-                description: "Eliminate lag and slow boot times with high-speed NVMe/SATA SSD upgrades and DDR4/DDR5 RAM expansion.",
-                turnaround: "1 – 2 Hours"
-            },
-            {
-                id: "diagnostics",
-                title: "System Diagnostics & Optimization",
-                price: "From ₵80",
-                icon: "activity",
-                description: "Full hardware health check, internal dust cleaning, thermal paste replacement, and startup speed tuning.",
-                turnaround: "Same Day"
-            },
-            {
-                id: "keyboard-hinge",
-                title: "Keyboard, Hinge & Port Repair",
-                price: "From ₵200",
-                icon: "keyboard",
-                description: "Replacement of faulty backlit/non-backlit keyboards, loose charging ports, broken hinges, and trackpads.",
-                turnaround: "Same Day / 24 Hrs"
-            },
-            {
-                id: "virus-recovery",
-                title: "Virus Removal & Data Recovery",
-                price: "From ₵120",
-                icon: "shield-alert",
-                description: "Deep malware cleanup without losing your important school projects, plus recovery from formatted/corrupted drives.",
-                turnaround: "2 – 4 Hours"
-            }
-        ];
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("cart-backdrop").addEventListener("click", closeCart);
 
-        // 2. Accessories Catalog Data
-        const productsData = [
-            {
-                id: 101,
-                name: "512GB NVMe M.2 PCIe SSD",
-                category: "Storage & Drives",
-                price: 580,
-                specs: "Read up to 3500MB/s • Gen3 x4 • Ultra-fast boot",
-                icon: "hard-drive",
-                badge: "Best Seller"
-            },
-            {
-                id: 102,
-                name: "128GB USB 3.2 High-Speed Flash Drive",
-                category: "Storage & Drives",
-                price: 140,
-                specs: "Metal casing • Plug & Play • Backwards compatible",
-                icon: "usb",
-                badge: null
-            },
-            {
-                id: 103,
-                name: "500GB Portable External Hard Drive",
-                category: "Storage & Drives",
-                price: 420,
-                specs: "USB 3.0 • Slim shock-resistant shell • Includes cable",
-                icon: "database",
-                badge: null
-            },
-            {
-                id: 104,
-                name: "Silent Wireless Optical Mouse",
-                category: "Peripherals",
-                price: 85,
-                specs: "2.4GHz Nano Receiver • 1600 DPI • Ergonomic grip",
-                icon: "mouse",
-                badge: "Student Pick"
-            },
-            {
-                id: 105,
-                name: "Compact Wireless Keyboard & Mouse Combo",
-                category: "Peripherals",
-                price: 210,
-                specs: "Spill-resistant keys • Long battery life • USB dongle",
-                icon: "keyboard",
-                badge: null
-            },
-            {
-                id: 106,
-                name: "Aluminum Foldable Laptop Stand",
-                category: "Peripherals",
-                price: 165,
-                specs: "6 height levels • Ventilated cooling • Fits 11\"–17\"",
-                icon: "laptop",
-                badge: null
-            },
-            {
-                id: 107,
-                name: "6-in-1 USB-C Multiport Hub Adapter",
-                category: "Cables & Adapters",
-                price: 240,
-                specs: "4K HDMI • 3x USB 3.0 • SD/TF Reader • 100W PD",
-                icon: "cable",
-                badge: "Popular"
-            },
-            {
-                id: 108,
-                name: "Braided 4K HDMI to HDMI Cable (2m)",
-                category: "Cables & Adapters",
-                price: 75,
-                specs: "Gold-plated connectors • 60Hz • Nylon braided",
-                icon: "plug",
-                badge: null
-            },
-            {
-                id: 109,
-                name: "USB-C to Gigabit Ethernet RJ45 Adapter",
-                category: "Cables & Adapters",
-                price: 110,
-                specs: "1000Mbps stable wired LAN • Driver-free setup",
-                icon: "network",
-                badge: null
-            },
-            {
-                id: 110,
-                name: "65W Universal USB-C Laptop Charger",
-                category: "Power & Chargers",
-                price: 290,
-                specs: "Fast PD charging • HP, Dell, Lenovo & MacBook compatible",
-                icon: "zap",
-                badge: "Essential"
-            },
-            {
-                id: 111,
-                name: "HP / Dell 65W Smart Pin AC Adapter",
-                category: "Power & Chargers",
-                price: 220,
-                specs: "19.5V 3.33A • Over-voltage protection • Power cord included",
-                icon: "battery-charging",
-                badge: null
-            },
-            {
-                id: 112,
-                name: "6-Way Surge Protector Extension Board",
-                category: "Power & Chargers",
-                price: 150,
-                specs: "Heavy-duty 3m cable • Individual switches • Spike guard",
-                icon: "shield-check",
-                badge: null
-            }
-        ];
+    // Mobile Menu
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
 
-        const categories = [
-            "All",
-            "Storage & Drives",
-            "Peripherals",
-            "Cables & Adapters",
-            "Power & Chargers"
-        ];
+    // WhatsApp Cart Checkout
+    document.getElementById("whatsapp-checkout-btn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const lines = cart.map(item => `• ${item.qty}x ${item.name} — ₵${(item.price * item.qty).toFixed(2)}`);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const message = [
+        "Hello Legacy Computers! I would like to order these computer accessories:",
+        "",
+        ...lines,
+        "",
+        `Estimated Total: ₵${subtotal.toFixed(2)}`,
+        "Pickup / Campus Delivery: Near KAAF University"
+      ].join("\n");
 
-        let activeCategory = "All";
-        let cart = [];
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
 
-        // Load saved cart safely from localStorage
-        try {
-            const savedCart = localStorage.getItem("legacy_computers_cart");
-            if (savedCart) {
-                cart = JSON.parse(savedCart);
-            }
-        } catch (e) {
-            cart = [];
+    // Pre-select Service from Service Card
+    function selectRepairService(serviceTitle) {
+      const select = document.getElementById("service-select");
+      for (const option of select.options) {
+        if (option.value.toLowerCase().includes(serviceTitle.split(" ")[0].toLowerCase())) {
+          select.value = option.value;
+          break;
         }
+      }
+    }
 
-        function saveCart() {
-            try {
-                localStorage.setItem("legacy_computers_cart", JSON.stringify(cart));
-            } catch (e) {
-                // Ignore storage errors in restricted contexts
-            }
-        }
-// ... existing code ... -->
-            const message = [
-                "Hello *Legacy Computers*! 👋",
-                "I would like to order the following computing accessories:",
-                "",
-// ... existing code ... -->
-            const message = [
-                "Hello *Legacy Computers*! 🛠️",
-                "I would like to book a laptop repair / IT service:",
-                "",
-// ... existing code ... -->
+    // Repair Booking Form Submission
+    document.getElementById("repair-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const model = document.getElementById("laptop-model").value.trim();
+      const service = document.getElementById("service-select").value;
+      const notes = document.getElementById("issue-notes").value.trim();
+
+      const message = [
+        "Hello Legacy Computers! I want to book a laptop service:",
+        `• Name: ${name}`,
+        `• Phone: ${phone}`,
+        `• Laptop Model: ${model}`,
+        `• Service: ${service}`,
+        notes ? `• Issue Details: ${notes}` : ""
+      ].filter(Boolean).join("\n");
+
+      const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      const feedback = document.getElementById("booking-feedback");
+      feedback.innerHTML = `Booking prepared! Opening WhatsApp... If it didn't open automatically, <a href="${waUrl}" target="_blank" rel="noopener" class="underline font-bold">tap here to send your booking</a>.`;
+      feedback.classList.remove("hidden");
+
+      window.open(waUrl, "_blank", "noopener");
+    });
+
+    // Initialize
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
