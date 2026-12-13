@@ -1,928 +1,538 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Legacy Computers - Laptops, computer accessories, gaming consoles and computer repair services.">
-<title>Legacy Computers | Technology You Can Trust</title>
-
-<style>
-:root {
-  --dark: #101827;
-  --blue: #1769e0;
-  --light: #f4f7fb;
-  --white: #ffffff;
-  --muted: #687386;
-  --border: #e3e8ef;
-  --green: #16834a;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--light);
-  color: var(--dark);
-  line-height: 1.6;
-}
-
-button, input, select, textarea { font: inherit; }
-
-a { text-decoration: none; color: inherit; }
-
-header {
-  background: var(--dark);
-  color: white;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 3px 12px #0002;
-}
-
-.navbar {
-  max-width: 1200px;
-  margin: auto;
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: .3px;
-}
-
-.logo span { color: #58a0ff; }
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-nav a {
-  font-size: 14px;
-  color: #e4eaf4;
-}
-
-nav a:hover { color: #70adff; }
-
-.cart-button {
-  background: var(--blue);
-  color: white;
-  border: 0;
-  padding: 10px 15px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.hero {
-  background: linear-gradient(120deg, #101827, #123b70);
-  color: white;
-  padding: 85px 20px;
-}
-
-.hero-content {
-  max-width: 1200px;
-  margin: auto;
-}
-
-.hero h1 {
-  font-size: clamp(34px, 6vw, 58px);
-  line-height: 1.12;
-  max-width: 720px;
-  margin-bottom: 20px;
-}
-
-.hero h1 span { color: #69aaff; }
-
-.hero p {
-  max-width: 600px;
-  color: #d3dfef;
-  font-size: 17px;
-  margin-bottom: 28px;
-}
-
-.primary-button, .secondary-button {
-  display: inline-block;
-  padding: 13px 21px;
-  border-radius: 7px;
-  font-weight: bold;
-  margin: 5px 8px 5px 0;
-}
-
-.primary-button {
-  background: var(--blue);
-  color: white;
-}
-
-.secondary-button {
-  border: 1px solid #ffffff88;
-  color: white;
-}
-
-section {
-  padding: 65px 20px;
-}
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.section-heading h2 {
-  font-size: 32px;
-  margin-bottom: 8px;
-}
-
-.section-heading p { color: var(--muted); }
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.feature {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-}
-
-.feature-icon {
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.feature h3 { margin-bottom: 6px; }
-
-.feature p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-#products { background: white; }
-
-.filters {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.filter-button {
-  padding: 9px 16px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 30px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.filter-button.active,
-.filter-button:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: white;
-}
-
-.search-box {
-  display: block;
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto 30px;
-  padding: 13px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  outline-color: var(--blue);
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.product-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px #172b4815;
-}
-
-.product-photo {
-  height: 175px;
-  background: linear-gradient(135deg, #e7eef8, #d5e2f4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 15px;
-  color: #50627b;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.product-info { padding: 16px; }
-
-.product-brand {
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.product-info h3 {
-  font-size: 16px;
-  margin: 5px 0;
-}
-
-.product-price {
-  color: var(--green);
-  font-weight: bold;
-  font-size: 14px;
-  margin: 10px 0;
-}
-
-.add-button {
-  width: 100%;
-  padding: 10px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--dark);
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.add-button:hover { background: var(--blue); }
-
-.empty-message {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--muted);
-  padding: 30px;
-}
-
-#services { background: var(--light); }
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.service-card {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 12px;
-}
-
-.service-card h3 { margin-bottom: 9px; }
-
-.service-card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-#about { background: white; }
-
-.about-content {
-  max-width: 850px;
-  margin: auto;
-  text-align: center;
-}
-
-.about-content p {
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-#repair { background: var(--light); }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
-
-.contact-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 25px;
-}
-
-.contact-card h3 { margin-bottom: 15px; }
-
-form {
-  display: grid;
-  gap: 12px;
-}
-
-form input, form select, form textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: white;
-}
-
-form textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-form button {
-  background: var(--blue);
-  color: white;
-  padding: 13px;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.whatsapp-link {
-  display: inline-block;
-  background: var(--green);
-  color: white;
-  padding: 12px 17px;
-  border-radius: 7px;
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-footer {
-  background: var(--dark);
-  color: white;
-  padding: 35px 20px;
-  text-align: center;
-}
-
-footer p {
-  color: #b9c5d6;
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-.cart-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #0008;
-  z-index: 200;
-  justify-content: flex-end;
-}
-
-.cart-overlay.open { display: flex; }
-
-.cart-panel {
-  background: white;
-  width: 100%;
-  max-width: 430px;
-  height: 100%;
-  padding: 24px;
-  overflow-y: auto;
-}
-
-.cart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.close-cart {
-  border: 0;
-  background: none;
-  font-size: 27px;
-  cursor: pointer;
-}
-
-.cart-item {
-  border-bottom: 1px solid var(--border);
-  padding: 12px 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.remove-button {
-  color: #c22;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.checkout-button {
-  display: block;
-  width: 100%;
-  background: var(--green);
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  padding: 14px;
-  margin-top: 20px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .product-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 650px) {
-  .navbar { flex-wrap: wrap; }
-  nav {
-    width: 100%;
-    overflow-x: auto;
-    gap: 16px;
-    padding-bottom: 4px;
-  }
-  nav a { white-space: nowrap; }
-  .features, .service-grid, .contact-grid {
-    grid-template-columns: 1fr;
-  }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .product-photo { height: 135px; }
-  .product-info { padding: 12px; }
-  .product-info h3 { font-size: 14px; }
-  section { padding: 48px 15px; }
-}
-
-@media (max-width: 360px) {
-  .product-grid { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legacy Computers | Technology You Can Trust</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
 </head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
 
-<body>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex flex-col leading-tight">
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 uppercase">Legacy</span>
+        <span class="font-bold text-xs sm:text-sm tracking-wider text-blue-600 uppercase -mt-1">Computers</span>
+      </a>
 
-<header>
-  <div class="navbar">
-    <a href="#" class="logo">LEGACY <span>COMPUTERS</span></a>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#repair">Contact</a>
-    </nav>
-    <button class="cart-button" onclick="openCart()">
-      Enquiry Cart (<span id="cart-count">0</span>)
-    </button>
-  </div>
-</header>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#home" class="hover:text-slate-900 transition-colors">Home</a>
+        <a href="#products" class="hover:text-slate-900 transition-colors">Products</a>
+        <a href="#services" class="hover:text-slate-900 transition-colors">Services</a>
+        <a href="#about" class="hover:text-slate-900 transition-colors">About</a>
+        <a href="#contact" class="hover:text-slate-900 transition-colors">Contact</a>
+      </nav>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Technology You Can <span>Trust.</span></h1>
-    <p>
-      Discover quality laptops, computer accessories and gaming
-      products at Legacy Computers. We also provide reliable
-      computer repair and support services.
-    </p>
-    <a href="#products" class="primary-button">Explore Products</a>
-    <a href="#repair" class="secondary-button">Contact Us</a>
-  </div>
-</section>
+      <div class="flex items-center gap-2.5">
+        <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors">
+          <span>Enquiry Cart</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-blue-500 text-white">0</span>
+        </button>
 
-<section>
-  <div class="container">
-    <div class="section-heading">
-      <h2>Why Choose Legacy Computers?</h2>
-      <p>Your trusted destination for computer products and services.</p>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <div class="feature-icon">💻</div>
-        <h3>Quality Products</h3>
-        <p>Explore laptops and accessories from recognised brands.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🛠️</div>
-        <h3>Reliable Support</h3>
-        <p>Get assistance with computer repairs and technical issues.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🤝</div>
-        <h3>Customer Service</h3>
-        <p>We are ready to help you find the right technology.</p>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="products">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Our Products</h2>
-      <p>Browse our product collections and add items to your enquiry cart.</p>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium text-slate-700">
+      <a href="#home" class="py-1.5 hover:text-blue-600">Home</a>
+      <a href="#products" class="py-1.5 hover:text-blue-600">Products</a>
+      <a href="#services" class="py-1.5 hover:text-blue-600">Services</a>
+      <a href="#about" class="py-1.5 hover:text-blue-600">About</a>
+      <a href="#contact" class="py-1.5 hover:text-blue-600">Contact</a>
     </div>
+  </header>
 
-    <input
-      class="search-box"
-      id="search"
-      type="search"
-      placeholder="Search for a product or brand..."
-      oninput="renderProducts()"
-    >
-
-    <div class="filters">
-      <button class="filter-button active" onclick="setCategory('all',this)">All Products</button>
-      <button class="filter-button" onclick="setCategory('laptops',this)">Laptops</button>
-      <button class="filter-button" onclick="setCategory('HP',this)">HP</button>
-      <button class="filter-button" onclick="setCategory('Dell',this)">Dell</button>
-      <button class="filter-button" onclick="setCategory('Lenovo',this)">Lenovo</button>
-      <button class="filter-button" onclick="setCategory('Acer',this)">Acer</button>
-      <button class="filter-button" onclick="setCategory('MacBook',this)">MacBook</button>
-      <button class="filter-button" onclick="setCategory('accessories',this)">Accessories</button>
-      <button class="filter-button" onclick="setCategory('gaming',this)">Gaming</button>
-    </div>
-
-    <div class="product-grid" id="product-grid"></div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Our Services</h2>
-      <p>Professional computer support and technical assistance.</p>
-    </div>
-    <div class="service-grid">
-      <div class="service-card">
-        <h3>Computer Repairs</h3>
-        <p>Diagnosis and repair assistance for common laptop and computer problems.</p>
-      </div>
-      <div class="service-card">
-        <h3>Software Installation</h3>
-        <p>Operating system installation, software setup and troubleshooting.</p>
-      </div>
-      <div class="service-card">
-        <h3>Computer Maintenance</h3>
-        <p>Computer cleaning, performance checks and general maintenance.</p>
-      </div>
-      <div class="service-card">
-        <h3>Hardware Upgrades</h3>
-        <p>Assistance with compatible RAM, storage and other hardware upgrades.</p>
-      </div>
-      <div class="service-card">
-        <h3>Data Transfer</h3>
-        <p>Help transferring files and setting up your new computer.</p>
-      </div>
-      <div class="service-card">
-        <h3>Technical Support</h3>
-        <p>Guidance and support for everyday computer and technology issues.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container about-content">
-    <div class="section-heading">
-      <h2>About Legacy Computers</h2>
-    </div>
-    <p>
-      Legacy Computers is focused on providing customers with
-      computer products, accessories and dependable technical
-      support. Our goal is to make technology easier to access
-      through quality products and helpful customer service.
-    </p>
-    <p>
-      Whether you need a laptop for school, work or everyday use,
-      or need help with your computer, we are here to assist.
-    </p>
-  </div>
-</section>
-
-<section id="repair">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Contact & Repair Booking</h2>
-      <p>Send us an enquiry or request a computer repair.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-card">
-        <h3>Book a Repair</h3>
-        <form id="repair-form">
-          <input id="repair-name" type="text" placeholder="Your full name" required>
-          <input id="repair-phone" type="tel" placeholder="Your phone number" required>
-          <input id="repair-device" type="text" placeholder="Device name or model" required>
-          <select id="repair-type" required>
-            <option value="">Select repair service</option>
-            <option>Hardware problem</option>
-            <option>Software problem</option>
-            <option>Screen problem</option>
-            <option>Battery problem</option>
-            <option>Keyboard problem</option>
-            <option>Other</option>
-          </select>
-          <textarea id="repair-details" placeholder="Describe the problem..." required></textarea>
-          <button type="submit">Send Repair Request</button>
-        </form>
-      </div>
-
-      <div class="contact-card">
-        <h3>Get in Touch</h3>
-        <p>Have questions about a product or service? Contact us through WhatsApp.</p>
-        <a class="whatsapp-link" id="contact-whatsapp" href="#" target="_blank" rel="noopener">
-          Chat With Us on WhatsApp
-        </a>
-        <p style="margin-top:25px;color:#687386;font-size:14px;">
-          You can also use the enquiry cart to send us a list of products
-          you are interested in.
+  <!-- Hero Section -->
+  <section id="home" class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-3xl space-y-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
+          Near KAAF University Campus
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+          Technology You Can Trust.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          Discover quality laptops, computer accessories and gaming products at Legacy Computers. We also provide reliable computer repair and support services.
         </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#products" class="px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
+            Explore Products
+          </a>
+          <a href="#contact" class="px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Contact Us
+          </a>
+        </div>
+      </div>
+
+      <!-- Why Choose Legacy Computers -->
+      <div class="mt-14 pt-10 border-t border-slate-200/80">
+        <h2 class="text-lg font-bold text-slate-900">Why Choose Legacy Computers?</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-6">Your trusted destination for computer products and services.</p>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Quality Products</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Explore laptops and accessories from recognised brands.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Reliable Support</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Get assistance with computer repairs and technical issues.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Customer Service</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">We are ready to help you find the right technology.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Products Section -->
+  <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Our Products</h2>
+      <p class="text-sm text-slate-600 mt-2">Browse our product collections and add items to your enquiry cart.</p>
+
+      <!-- Search Input -->
+      <div class="mt-6">
+        <input
+          id="product-search"
+          type="text"
+          placeholder="Search for a product or brand..."
+          class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600 shadow-xs"
+        />
+      </div>
+    </div>
+
+    <!-- Category & Brand Filter Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="filter-pills">
+      <button data-filter="All Products" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-blue-600 bg-blue-50 text-blue-700 transition-colors">All Products</button>
+      <button data-filter="Laptops" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">Laptops</button>
+      <button data-filter="HP" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">HP</button>
+      <button data-filter="Dell" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">Dell</button>
+      <button data-filter="Lenovo" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">Lenovo</button>
+      <button data-filter="Acer" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">Acer</button>
+      <button data-filter="MacBook" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">MacBook</button>
+      <button data-filter="Accessories" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">Accessories</button>
+      <button data-filter="Gaming" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">Gaming</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="no-results" class="hidden text-center text-sm text-slate-500 py-10">No matching products found. Try another brand or keyword.</p>
+  </section>
+
+  <!-- Our Services Section (No Images — Clean Typographic Cards) -->
+  <section id="services" class="bg-slate-50 border-y border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Our Services</h2>
+        <p class="text-sm text-slate-600 mt-1.5">Professional computer support and technical assistance.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">Computer Repairs</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Diagnosis and repair assistance for common laptop and computer problems.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">Software Installation</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Operating system installation, software setup and troubleshooting.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">Computer Maintenance</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Computer cleaning, performance checks and general maintenance.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">Hardware Upgrades</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Assistance with compatible RAM, storage and other hardware upgrades.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">Data Transfer</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Help transferring files and setting up your new computer.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">Technical Support</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Guidance and support for everyday computer and technology issues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Legacy Computers -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="max-w-3xl space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">About Legacy Computers</h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Legacy Computers is focused on providing customers with computer products, accessories and dependable technical support. Our goal is to make technology easier to access through quality products and helpful customer service.
+      </p>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Whether you need a laptop for school, work or everyday use, or need help with your computer, we are here to assist.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact & Repair Booking Section -->
+  <section id="contact" class="bg-slate-50 border-t border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Contact &amp; Repair Booking</h2>
+        <p class="text-sm text-slate-600 mt-1.5">Send us an enquiry or request a computer repair.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Get in Touch Card -->
+        <div class="lg:col-span-5 bg-white p-7 rounded-2xl border border-slate-200 space-y-4">
+          <h3 class="font-bold text-lg text-slate-900">Get in Touch</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Have questions about a product or service? Contact us through WhatsApp.
+          </p>
+          <a href="https://wa.me/233596333890?text=Hello%20Legacy%20Computers%2C%20I%20would%20like%20to%20enquire%20about%20a%20product%20or%20service." target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+            Chat With Us on WhatsApp
+          </a>
+          <p class="text-xs text-slate-500 pt-2 border-t border-slate-100 leading-relaxed">
+            You can also use the enquiry cart to send us a list of products you are interested in.
+          </p>
+        </div>
+
+        <!-- Book a Repair Form -->
+        <div class="lg:col-span-7 bg-white p-7 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-lg text-slate-900 mb-5">Book a Repair</h3>
+          <form id="repair-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cust-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name *</label>
+                <input id="cust-name" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label for="cust-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Phone / WhatsApp Number *</label>
+                <input id="cust-phone" type="tel" required placeholder="e.g., 059 633 3890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="laptop-model" class="block text-xs font-semibold text-slate-700 mb-1.5">Laptop / Device Model *</label>
+                <input id="laptop-model" type="text" required placeholder="e.g., HP EliteBook 840 G8" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label for="issue-type" class="block text-xs font-semibold text-slate-700 mb-1.5">Issue Category *</label>
+                <select id="issue-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-blue-600">
+                  <option value="Hardware problem">Hardware problem</option>
+                  <option value="Software / OS installation">Software / OS installation</option>
+                  <option value="RAM / SSD upgrade">RAM / SSD upgrade</option>
+                  <option value="Screen / Keyboard issue">Screen / Keyboard issue</option>
+                  <option value="Battery / Charging issue">Battery / Charging issue</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="issue-details" class="block text-xs font-semibold text-slate-700 mb-1.5">Describe the Problem *</label>
+              <textarea id="issue-details" rows="3" required placeholder="Briefly describe what is happening with your device..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+
+            <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
+              Send Repair Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 text-center">
+    <p class="font-extrabold text-white tracking-wider uppercase text-sm">Legacy Computers</p>
+    <p class="text-xs text-slate-400 mt-1">Technology You Can Trust.</p>
+    <p class="text-xs text-slate-500 mt-4">© 2026 Legacy Computers. All rights reserved.</p>
+  </footer>
+
+  <!-- Enquiry Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900">Enquiry Cart</h3>
+        <button id="close-cart-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+
+      <div class="p-6 border-t border-slate-200 bg-slate-50">
+        <button id="whatsapp-enquiry-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          Send Product Enquiry on WhatsApp
+        </button>
       </div>
     </div>
   </div>
-</section>
-</main>
 
-<footer>
-  <div class="logo">LEGACY <span>COMPUTERS</span></div>
-  <p>Technology You Can Trust.</p>
-  <p>© <span id="year"></span> Legacy Computers. All rights reserved.</p>
-</footer>
+  <script>
+    const SHOP_WHATSAPP = "233596333890";
 
-<div class="cart-overlay" id="cart-overlay" onclick="overlayClose(event)">
-  <div class="cart-panel">
-    <div class="cart-header">
-      <h2>Your Enquiry Cart</h2>
-      <button class="close-cart" onclick="closeCart()">×</button>
-    </div>
-    <div id="cart-items"></div>
-    <button class="checkout-button" onclick="sendEnquiry()">
-      Send Enquiry on WhatsApp
-    </button>
-  </div>
-</div>
+    const products = [
+      // HP Laptops
+      { id: "hp-840-g8", name: "HP EliteBook 840 G8", brand: "HP", group: "Laptops", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" },
+      { id: "hp-450-g8", name: "HP ProBook 450 G8", brand: "HP", group: "Laptops", image: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=800&q=80" },
+      { id: "hp-250-g9", name: "HP 250 G9", brand: "HP", group: "Laptops", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" },
+      { id: "hp-pavilion-15", name: "HP Pavilion 15", brand: "HP", group: "Laptops", image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80" },
+      { id: "hp-envy-x360", name: "HP Envy x360 13", brand: "HP", group: "Laptops", image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80" },
 
-<script>
-// IMPORTANT: Replace this with your WhatsApp number.
-// Use international format without + or spaces, e.g. 233XXXXXXXXX.
-const WHATSAPP_NUMBER = "233596333890";
+      // Dell Laptops
+      { id: "dell-5420", name: "Dell Latitude 5420", brand: "Dell", group: "Laptops", image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80" },
+      { id: "dell-5520", name: "Dell Latitude 5520", brand: "Dell", group: "Laptops", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" },
+      { id: "dell-3420", name: "Dell Latitude 3420", brand: "Dell", group: "Laptops", image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80" },
+      { id: "dell-inspiron-15", name: "Dell Inspiron 15 3520", brand: "Dell", group: "Laptops", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" },
+      { id: "dell-xps-13", name: "Dell XPS 13 9310", brand: "Dell", group: "Laptops", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" },
 
-const products = [
-  // HP laptops
-  {name:"HP EliteBook 840 G8",brand:"HP",category:"laptops"},
-  {name:"HP ProBook 450 G8",brand:"HP",category:"laptops"},
-  {name:"HP 250 G9",brand:"HP",category:"laptops"},
-  {name:"HP Pavilion 15",brand:"HP",category:"laptops"},
-  {name:"HP Envy x360 13",brand:"HP",category:"laptops"},
+      // Lenovo Laptops
+      { id: "lenovo-t14", name: "Lenovo ThinkPad T14 Gen 2", brand: "Lenovo", group: "Laptops", image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80" },
+      { id: "lenovo-x1", name: "Lenovo ThinkPad X1 Carbon Gen 9", brand: "Lenovo", group: "Laptops", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" },
+      { id: "lenovo-ideapad-3", name: "Lenovo IdeaPad 3 15", brand: "Lenovo", group: "Laptops", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" },
+      { id: "lenovo-thinkbook", name: "Lenovo ThinkBook 15 G2", brand: "Lenovo", group: "Laptops", image: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=800&q=80" },
+      { id: "lenovo-yoga-7", name: "Lenovo Yoga 7 14", brand: "Lenovo", group: "Laptops", image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80" },
 
-  // Dell laptops
-  {name:"Dell Latitude 5420",brand:"Dell",category:"laptops"},
-  {name:"Dell Latitude 5520",brand:"Dell",category:"laptops"},
-  {name:"Dell Latitude 3420",brand:"Dell",category:"laptops"},
-  {name:"Dell Inspiron 15 3520",brand:"Dell",category:"laptops"},
-  {name:"Dell XPS 13 9310",brand:"Dell",category:"laptops"},
+      // Acer Laptops
+      { id: "acer-aspire-5", name: "Acer Aspire 5 A515", brand: "Acer", group: "Laptops", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" },
+      { id: "acer-swift-3", name: "Acer Swift 3 SF314", brand: "Acer", group: "Laptops", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" },
+      { id: "acer-travelmate", name: "Acer TravelMate P2", brand: "Acer", group: "Laptops", image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80" },
+      { id: "acer-extensa-15", name: "Acer Extensa 15", brand: "Acer", group: "Laptops", image: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=800&q=80" },
+      { id: "acer-spin-3", name: "Acer Spin 3", brand: "Acer", group: "Laptops", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" },
 
-  // Lenovo laptops
-  {name:"Lenovo ThinkPad T14 Gen 2",brand:"Lenovo",category:"laptops"},
-  {name:"Lenovo ThinkPad X1 Carbon Gen 9",brand:"Lenovo",category:"laptops"},
-  {name:"Lenovo IdeaPad 3 15",brand:"Lenovo",category:"laptops"},
-  {name:"Lenovo ThinkBook 15 G2",brand:"Lenovo",category:"laptops"},
-  {name:"Lenovo Yoga 7 14",brand:"Lenovo",category:"laptops"},
+      // MacBook
+      { id: "mac-air-m1", name: "MacBook Air M1", brand: "MacBook", group: "Laptops", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" },
+      { id: "mac-air-m2", name: "MacBook Air M2", brand: "MacBook", group: "Laptops", image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80" },
+      { id: "mac-pro-13-m1", name: "MacBook Pro 13-inch M1", brand: "MacBook", group: "Laptops", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" },
+      { id: "mac-pro-14", name: "MacBook Pro 14-inch M1 Pro", brand: "MacBook", group: "Laptops", image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80" },
+      { id: "mac-pro-16", name: "MacBook Pro 16-inch M1 Pro", brand: "MacBook", group: "Laptops", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" },
 
-  // Acer laptops
-  {name:"Acer Aspire 5 A515",brand:"Acer",category:"laptops"},
-  {name:"Acer Swift 3 SF314",brand:"Acer",category:"laptops"},
-  {name:"Acer TravelMate P2",brand:"Acer",category:"laptops"},
-  {name:"Acer Extensa 15",brand:"Acer",category:"laptops"},
-  {name:"Acer Spin 3",brand:"Acer",category:"laptops"},
+      // Accessories
+      { id: "acc-chargers", name: "Laptop Chargers", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-mouse", name: "Wireless Mouse", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-keyboard", name: "Wireless Keyboard", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-hdd", name: "External Hard Drives (HDD)", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-ssd", name: "External SSD Drives", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-hdmi", name: "HDMI Cables", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-pendrive", name: "USB Pendrives", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=800&q=80" },
+      { id: "acc-bags", name: "Laptop Bags", brand: "Accessories", group: "Accessories", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" },
 
-  // MacBooks
-  {name:"MacBook Air M1",brand:"MacBook",category:"laptops"},
-  {name:"MacBook Air M2",brand:"MacBook",category:"laptops"},
-  {name:"MacBook Pro 13-inch M1",brand:"MacBook",category:"laptops"},
-  {name:"MacBook Pro 14-inch M1 Pro",brand:"MacBook",category:"laptops"},
-  {name:"MacBook Pro 16-inch M1 Pro",brand:"MacBook",category:"laptops"},
+      // Gaming
+      { id: "game-ps5", name: "PlayStation 5 Console", brand: "PlayStation", group: "Gaming", image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-ps4", name: "PlayStation 4 Console", brand: "PlayStation", group: "Gaming", image: "https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-ps3", name: "PlayStation 3 Console", brand: "PlayStation", group: "Gaming", image: "https://images.unsplash.com/photo-1592155931584-901ac15763e3?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-xbox360", name: "Xbox 360 Console", brand: "Xbox", group: "Gaming", image: "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-pad-ps5", name: "PS5 Controller", brand: "PlayStation", group: "Gaming", image: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-pad-ps4", name: "PS4 Controller", brand: "PlayStation", group: "Gaming", image: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-pad-ps3", name: "PS3 Controller", brand: "PlayStation", group: "Gaming", image: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80" },
+      { id: "game-pad-xbox360", name: "Xbox 360 Controller", brand: "Xbox", group: "Gaming", image: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80" }
+    ];
 
-  // Accessories
-  {name:"Laptop Chargers",brand:"Accessories",category:"accessories"},
-  {name:"Wireless Mouse",brand:"Accessories",category:"accessories"},
-  {name:"Wireless Keyboard",brand:"Accessories",category:"accessories"},
-  {name:"External Hard Drives (HDD)",brand:"Accessories",category:"accessories"},
-  {name:"External SSD Drives",brand:"Accessories",category:"accessories"},
-  {name:"HDMI Cables",brand:"Accessories",category:"accessories"},
-  {name:"USB Pendrives",brand:"Accessories",category:"accessories"},
-  {name:"Laptop Bags",brand:"Accessories",category:"accessories"},
+    let activeFilter = "All Products";
+    let searchQuery = "";
+    let enquiryCart = JSON.parse(localStorage.getItem("legacy_enquiry_cart") || "[]");
 
-  // Gaming products (no gaming PCs)
-  {name:"PlayStation 5 Console",brand:"PlayStation",category:"gaming"},
-  {name:"PlayStation 4 Console",brand:"PlayStation",category:"gaming"},
-  {name:"PlayStation 3 Console",brand:"PlayStation",category:"gaming"},
-  {name:"Xbox 360 Console",brand:"Xbox",category:"gaming"},
-  {name:"PS5 Controller",brand:"PlayStation",category:"gaming"},
-  {name:"PS4 Controller",brand:"PlayStation",category:"gaming"},
-  {name:"PS3 Controller",brand:"PlayStation",category:"gaming"},
-  {name:"Xbox 360 Controller",brand:"Xbox",category:"gaming"}
-];
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const noResults = document.getElementById("no-results");
 
-let currentCategory = "all";
-let cart = [];
+      const filtered = products.filter(item => {
+        const matchesFilter =
+          activeFilter === "All Products" ||
+          item.group === activeFilter ||
+          item.brand === activeFilter;
 
-function renderProducts() {
-  const grid = document.getElementById("product-grid");
-  const search = document.getElementById("search").value.toLowerCase();
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.brand.toLowerCase().includes(q) ||
+          item.group.toLowerCase().includes(q);
 
-  const filtered = products.filter(product => {
-    const matchesCategory =
-      currentCategory === "all" ||
-      currentCategory === product.category ||
-      currentCategory === product.brand;
+        return matchesFilter && matchesSearch;
+      });
 
-    const matchesSearch =
-      product.name.toLowerCase().includes(search) ||
-      product.brand.toLowerCase().includes(search);
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        noResults.classList.remove("hidden");
+        return;
+      }
 
-    return matchesCategory && matchesSearch;
-  });
+      noResults.classList.add("hidden");
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow group">
+          <div>
+            <div class="h-52 bg-slate-100 overflow-hidden">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23f1f5f9%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2215%22 fill=%22%23475569%22>${encodeURIComponent(item.name)}</text></svg>';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">${item.brand}</span>
+              <h3 class="font-bold text-slate-900 text-base mt-1">${item.name}</h3>
+              <p class="text-sm font-semibold text-emerald-700 mt-1.5">Ask for Price</p>
+            </div>
+          </div>
 
-  if (!filtered.length) {
-    grid.innerHTML = '<p class="empty-message">No matching products found.</p>';
-    return;
-  }
-
-  grid.innerHTML = filtered.map(product => {
-    const index = products.indexOf(product);
-    return `
-      <article class="product-card">
-        <div class="product-photo">
-          Product photo to be added<br>
-          ${escapeHTML(product.name)}
+          <div class="px-5 pb-5">
+            <button type="button" onclick="addToCart('${item.id}')" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 text-slate-800 text-xs font-semibold hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors">
+              Add to Enquiry Cart
+            </button>
+          </div>
         </div>
-        <div class="product-info">
-          <div class="product-brand">${escapeHTML(product.brand)}</div>
-          <h3>${escapeHTML(product.name)}</h3>
-          <div class="product-price">Ask for Price</div>
-          <button class="add-button" onclick="addToCart(${index})">
-            Add to Enquiry Cart
-          </button>
+      `).join("");
+    }
+
+    // Filter Pill Events
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("border-blue-600", "bg-blue-50", "text-blue-700");
+          b.classList.add("border-slate-200", "bg-white", "text-slate-700");
+        });
+        btn.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+        btn.classList.add("border-blue-600", "bg-blue-50", "text-blue-700");
+        activeFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    // Search Input Event
+    document.getElementById("product-search").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      renderProducts();
+    });
+
+    // Enquiry Cart Functions
+    function saveCart() {
+      localStorage.setItem("legacy_enquiry_cart", JSON.stringify(enquiryCart));
+      updateCartUI();
+    }
+
+    function addToCart(productId) {
+      const existing = enquiryCart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find(p => p.id === productId);
+        if (product) enquiryCart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      openCart();
+    }
+
+    function changeQty(productId, delta) {
+      const idx = enquiryCart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      enquiryCart[idx].qty += delta;
+      if (enquiryCart[idx].qty <= 0) enquiryCart.splice(idx, 1);
+      saveCart();
+    }
+
+    function updateCartUI() {
+      const totalCount = enquiryCart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-badge").textContent = totalCount;
+
+      const container = document.getElementById("cart-items-container");
+      const sendBtn = document.getElementById("whatsapp-enquiry-btn");
+
+      if (enquiryCart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Your enquiry cart is empty. Add any laptop, accessory, or gaming item to ask for current pricing.</p>`;
+        sendBtn.disabled = true;
+        return;
+      }
+
+      sendBtn.disabled = false;
+      container.innerHTML = enquiryCart.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="flex items-center gap-3">
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" />
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">${item.name}</h4>
+              <p class="text-xs text-slate-500">${item.brand}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm">−</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm">+</button>
+          </div>
         </div>
-      </article>
-    `;
-  }).join("");
-}
+      `).join("");
+    }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
+    // Drawer & Mobile Menu
+    const cartDrawer = document.getElementById("cart-drawer");
+    function openCart() { cartDrawer.classList.remove("hidden"); }
+    function closeCart() { cartDrawer.classList.add("hidden"); }
 
-function setCategory(category, button) {
-  currentCategory = category;
-  document.querySelectorAll(".filter-button").forEach(item => {
-    item.classList.remove("active");
-  });
-  button.classList.add("active");
-  renderProducts();
-}
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("cart-backdrop").addEventListener("click", closeCart);
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
 
-function addToCart(index) {
-  cart.push(products[index]);
-  updateCart();
-}
+    // Send Enquiry Cart via WhatsApp
+    document.getElementById("whatsapp-enquiry-btn").addEventListener("click", () => {
+      if (enquiryCart.length === 0) return;
+      const lines = enquiryCart.map(item => `• ${item.qty}x ${item.name} (${item.brand})`);
+      const message = [
+        "Hello Legacy Computers! Please share availability and prices for:",
+        "",
+        ...lines
+      ].join("\n");
 
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  updateCart();
-}
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
 
-function updateCart() {
-  document.getElementById("cart-count").textContent = cart.length;
-  const container = document.getElementById("cart-items");
+    // Repair Booking Form
+    document.getElementById("repair-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const model = document.getElementById("laptop-model").value.trim();
+      const issue = document.getElementById("issue-type").value;
+      const details = document.getElementById("issue-details").value.trim();
 
-  if (!cart.length) {
-    container.innerHTML = "<p>Your enquiry cart is empty.</p>";
-    return;
-  }
+      const message = [
+        "Hello Legacy Computers! I would like to book a repair:",
+        `• Name: ${name}`,
+        `• Phone: ${phone}`,
+        `• Device: ${model}`,
+        `• Issue Type: ${issue}`,
+        `• Details: ${details}`
+      ].join("\n");
 
-  container.innerHTML = cart.map((product, index) => `
-    <div class="cart-item">
-      <div>
-        <strong>${escapeHTML(product.name)}</strong><br>
-        <small>${escapeHTML(product.brand)}</small>
-      </div>
-      <button class="remove-button" onclick="removeFromCart(${index})">
-        Remove
-      </button>
-    </div>
-  `).join("");
-}
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
 
-function openCart() {
-  document.getElementById("cart-overlay").classList.add("open");
-  updateCart();
-}
-
-function closeCart() {
-  document.getElementById("cart-overlay").classList.remove("open");
-}
-
-function overlayClose(event) {
-  if (event.target.id === "cart-overlay") closeCart();
-}
-
-function whatsappReady() {
-  return /^\d{10,15}$/.test(WHATSAPP_NUMBER);
-}
-
-function sendEnquiry() {
-  if (!cart.length) {
-    alert("Your enquiry cart is empty. Add a product first.");
-    return;
-  }
-
-  if (!whatsappReady()) {
-    alert("Please add your correct WhatsApp number in the website code first.");
-    return;
-  }
-
-  const lines = cart.map((product, index) =>
-    `${index + 1}. ${product.name} (${product.brand})`
-  );
-
-  const message =
-    "Hello Legacy Computers, I am interested in these products:\n\n" +
-    lines.join("\n") +
-    "\n\nPlease provide availability and prices.";
-
-  window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-}
-
-document.getElementById("repair-form").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  if (!whatsappReady()) {
-    alert("Please add your correct WhatsApp number in the website code first.");
-    return;
-  }
-
-  const message =
-    "Hello Legacy Computers, I would like to book a repair.\n\n" +
-    "Name: " + document.getElementById("repair-name").value + "\n" +
-    "Phone: " + document.getElementById("repair-phone").value + "\n" +
-    "Device: " + document.getElementById("repair-device").value + "\n" +
-    "Service: " + document.getElementById("repair-type").value + "\n" +
-    "Problem: " + document.getElementById("repair-details").value;
-
-  window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-});
-
-document.getElementById("contact-whatsapp").addEventListener("click", function(event) {
-  if (!whatsappReady()) {
-    event.preventDefault();
-    alert("Please add your correct WhatsApp number in the website code first.");
-    return;
-  }
-  this.href = "https://wa.me/" + 233596333890;
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-renderProducts();
-updateCart();
-</script>
-
+    renderProducts();
+    updateCartUI();
+  </script>
 </body>
 </html>
